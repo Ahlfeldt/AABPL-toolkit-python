@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "Please cite both this software and the Prime Locations article, and report the package version used."
+type: software
+title: "AABPL-toolkit-python: A Python Package for Spatial Point-Pattern Analysis and Cluster Delineation"
+authors:
+  - family-names: "Ahlfeldt"
+    given-names: "Gabriel M."
+  - family-names: "Albers"
+    given-names: "Thilo N. H."
+  - family-names: "Behrens"
+    given-names: "Kristian"
+  - family-names: "Mylius"
+    given-names: "Max"
+    name-particle: von
+repository-code: https://github.com/Ahlfeldt/AABPL-toolkit-python
+url: https://github.com/Ahlfeldt/AABPL-toolkit-python
+preferred-citation:
+  type: software
+  title: "AABPL-toolkit-python: A Python Package for Spatial Point-Pattern Analysis and Cluster Delineation"
+  authors:
+    - family-names: "Ahlfeldt"
+      given-names: "Gabriel M."
+    - family-names: "Albers"
+      given-names: "Thilo N. H."
+    - family-names: "Behrens"
+      given-names: "Kristian"
+    - family-names: "Mylius"
+      given-names: "Max"
+      name-particle: von
+  url: https://github.com/Ahlfeldt/AABPL-toolkit-python
+  year: 2026
+references:
+  - type: article
+    title: Prime Locations
+    authors:
+      - family-names: "Ahlfeldt"
+        given-names: "Gabriel M."
+      - family-names: "Albers"
+        given-names: "Thilo N. H."
+      - family-names: "Behrens"
+        given-names: "Kristian"
+    year: 2026
+    journal: "American Economic Review: Insights"
+    volume: 8
+    issue: 3
+    start: 374
+    end: 392
+    doi: 10.1257/aeri.20240193

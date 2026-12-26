@@ -12,16 +12,16 @@
 
 ## About
 
-aabpl is a Python package for spatial point data. It offers fast radius search and spatial aggregation — for every point, aggregate values of nearby points within a fixed radius or distance band — and implements the prime locations delineation algorithm developed by Ahlfeldt, Albers, and Behrens (2024), which delineates spatial clusters as polygons built from grid cells. This repository is part of the **[Toolkit of Prime Locations (AABPL)](https://github.com/Ahlfeldt/AABPL-toolkit/blob/main/README.md)**.
+aabpl is a Python package for spatial point data. It offers fast radius search and spatial aggregation — for every point, aggregate values of nearby points within a fixed radius or distance band — and implements the prime locations delineation algorithm developed by Ahlfeldt, Albers, and Behrens (2026), which delineates spatial clusters as polygons built from grid cells. This repository is part of the **[Toolkit of Prime Locations (AABPL)](https://github.com/Ahlfeldt/AABPL-toolkit/blob/main/README.md)**.
 
-When using the algorithm in your work, **please cite Ahlfeldt, Albers, Behrens (2024): Prime locations. American Economic Review: Insights, forthcoming.**
+**Please cite both the published Prime Locations article and the four-author software reference** when using the original delineation algorithm or any of the package's general spatial point-pattern analysis functionality. See [How to cite](#how-to-cite) for both references. Please report the installed package version (shown by `pip show aabpl`) for reproducibility.
 
 <details>
 <summary>Differences from the published version and replication notes</summary>
 
-Note that while this implementation of the algorithm follows the same basic steps as the one used by Ahlfeldt, Albers, and Behrens (2024), it will not necessarily generate exactly the same results. The Python package is designed to enhance usability. There are subtle differences in the way counterfactual distributions are generated, establishments are assigned to grid cells, clusters are aggregated, and convex hulls are generated. Importantly, the current version of the algorithm samples from a bounding box built around the establishments input into the algorithm, whereas Ahlfeldt, Albers, and Behrens (2024) condition on the presence of employment. Therefore, the parameter values that need to be defined in the program syntax cannot be directly transferred from Ahlfeldt, Albers, and Behrens (2024).
+Note that while this implementation of the algorithm follows the same basic steps as the one used by Ahlfeldt, Albers, and Behrens (2026), it will not necessarily generate exactly the same results. The Python package is designed to enhance usability. There are subtle differences in the way counterfactual distributions are generated, establishments are assigned to grid cells, clusters are aggregated, and convex hulls are generated. Importantly, the current version of the algorithm samples from a bounding box built around the establishments input into the algorithm, whereas Ahlfeldt, Albers, and Behrens (2026) condition on the presence of employment. Therefore, the parameter values that need to be defined in the program syntax cannot be directly transferred from Ahlfeldt, Albers, and Behrens (2026).
 
-We recommend that users find their own preferred values depending on the context and purpose of the clustering. We aim to allow for a user-specified sampling area so that users can, akin to Ahlfeldt, Albers, and Behrens (2024), exclude arbitrary areas when generating counterfactual establishment distributions. For replication of the results reported in Ahlfeldt, Albers, and Behrens (2024), we refer to the official replication directory.
+We recommend that users find their own preferred values depending on the context and purpose of the clustering. We aim to allow for a user-specified sampling area so that users can, akin to Ahlfeldt, Albers, and Behrens (2026), exclude arbitrary areas when generating counterfactual establishment distributions. For replication of the results reported in Ahlfeldt, Albers, and Behrens (2026), we refer to the [official replication package](https://doi.org/10.7910/DVN/0CYVYN).
 
 </details>
 
@@ -192,7 +192,7 @@ You have many options for executing the `Example.py` script. One convenient opti
 
 
 
-The **compulsory input** into the algorithm is a file containing spatial point pattern data. In the application by Ahlfeldt, Albers, and Behrens (2024), spatial points are establishments. However, these could also be individuals, buildings, or any other subjects or objects whose location can be referenced by geographic coordinates. The data file should contain geographic coordinates in standard decimal degrees and a variable that defines the importance of a subject or object. In the application by Ahlfeldt, Albers, and Behrens (2024), the importance is represented by the employment of an establishment. However, it could also be the productivity of a worker, the height of a building, or any weight that summarizes the importance of a data point. Of course, equal importance will be reflected by a uniform value.
+The **compulsory input** into the algorithm is a file containing spatial point pattern data. In the application by Ahlfeldt, Albers, and Behrens (2026), spatial points are establishments. However, these could also be individuals, buildings, or any other subjects or objects whose location can be referenced by geographic coordinates. The data file should contain geographic coordinates in standard decimal degrees and a variable that defines the importance of a subject or object. In the application by Ahlfeldt, Albers, and Behrens (2026), the importance is represented by the employment of an establishment. However, it could also be the productivity of a worker, the height of a building, or any weight that summarizes the importance of a data point. Of course, equal importance will be reflected by a uniform value.
 
 
 
@@ -220,7 +220,7 @@ Variable names will then be assigned by the script. Of course, with some adjustm
 
 
 
-An **optional input** is a shapefile (or Shapely Polygon/MultiPolygon) that defines the sampling area of the counterfactual distribution, passed via the `study_area` parameter. Ahlfeldt, Albers, and Behrens (2024) exclude residential and undevelopable areas. Such a shapefile could also restrict the sampling area for counterfactual spatial distributions to inhabitable areas or to areas zoned for the development of tall buildings. The parameter also accepts a method name string with optional inline parameters, e.g. `'cells,min_pts=1'` or `'concave,concavity=0.5,buf=1000'`. Call `aabpl.build_study_area.params()` at any time for a full list of methods and their parameters. To inspect or edit the resolved polygon (e.g. cut out a sub-region) before running the search, use `aabpl.build_study_area(pts, r, crs, study_area=...)` to resolve it standalone, then pass the (edited) polygon back in via `study_area=`.
+An **optional input** is a shapefile (or Shapely Polygon/MultiPolygon) that defines the sampling area of the counterfactual distribution, passed via the `study_area` parameter. Ahlfeldt, Albers, and Behrens (2026) exclude residential and undevelopable areas. Such a shapefile could also restrict the sampling area for counterfactual spatial distributions to inhabitable areas or to areas zoned for the development of tall buildings. The parameter also accepts a method name string with optional inline parameters, e.g. `'cells,min_pts=1'` or `'concave,concavity=0.5,buf=1000'`. Call `aabpl.build_study_area.params()` at any time for a full list of methods and their parameters. To inspect or edit the resolved polygon (e.g. cut out a sub-region) before running the search, use `aabpl.build_study_area(pts, r, crs, study_area=...)` to resolve it standalone, then pass the (edited) polygon back in via `study_area=`.
 
 
 
@@ -330,11 +330,38 @@ All plot methods accept `show=False` to suppress the pop-up, `display_dpi` to co
 
 
 
-# References 
+## How to cite
 
+### Article
 
+Ahlfeldt, Gabriel M., Thilo N. H. Albers, and Kristian Behrens (2026). [“Prime Locations.”](https://doi.org/10.1257/aeri.20240193) *American Economic Review: Insights*, 8(3), 374–392.
 
-Ahlfeldt, Albers, Behrens (2024): Prime locations. American Economic Review: Insights, forthcoming.
+```bibtex
+@article{AhlfeldtAlbersBehrens2026,
+  author  = {Ahlfeldt, Gabriel M. and Albers, Thilo N. H. and Behrens, Kristian},
+  title   = {Prime Locations},
+  journal = {American Economic Review: Insights},
+  year    = {2026},
+  volume  = {8},
+  number  = {3},
+  pages   = {374--392},
+  doi     = {10.1257/aeri.20240193}
+}
+```
+
+### Python software
+
+Ahlfeldt, Gabriel M., Thilo N. H. Albers, Kristian Behrens, and Max von Mylius (2026). [*AABPL-toolkit-python: A Python Package for Spatial Point-Pattern Analysis and Cluster Delineation*](https://github.com/Ahlfeldt/AABPL-toolkit-python). Computer software.
+
+```bibtex
+@misc{AhlfeldtAlbersBehrensMylius2026,
+  author = {Ahlfeldt, Gabriel M. and Albers, Thilo N. H. and Behrens, Kristian and von Mylius, Max},
+  title  = {{AABPL-toolkit-python}: A Python Package for Spatial Point-Pattern Analysis and Cluster Delineation},
+  year   = {2026},
+  url    = {https://github.com/Ahlfeldt/AABPL-toolkit-python},
+  note   = {Computer software}
+}
+```
 
 
 
